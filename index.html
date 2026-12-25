@@ -3,569 +3,391 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="आदर्श कला परिषद सरस्वती पूजा समिति, मध्य विद्यालय रेहुआ, लखीसराय (बिहार) - 811311 की आधिकारिक वेबसाइट।">
+    <meta name="keywords" content="Adarsh Kala Parishad, Saraswati Puja Samiti Rehua Lakhisarai, मध्य विद्यालय रेहुआ सरस्वती पूजा">
     <title>आदर्श कला परिषद सरस्वती पूजा समिति - रेहुआ, लखीसराय</title>
     <link href="https://googleapis.com" rel="stylesheet">
-    <script src="https://cloudflare.com"></script>
-    <style>
-        :root {
-            --gold: #FFD700;
-            --dark-gold: #D4AF37;
-            --maroon: #7A0000;
-            --deep-maroon: #4A0000;
-            --cream: #FFFDF5;
-            --text-dark: #2C1810;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Tiro Devanagari Hindi', 'Poppins', serif;
-            background-color: var(--cream);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-        nav {
-            background: linear-gradient(90deg, var(--deep-maroon), var(--maroon), var(--deep-maroon));
-            border-bottom: 3px solid var(--gold);
-            padding: 10px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--gold);
-        }
-        .nav-brand img {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 2px solid var(--gold);
-            background: #fff;
-        }
-        .nav-brand h1 {
-            font-family: 'Rozha One', serif;
-            font-size: 1.3rem;
-            letter-spacing: 0.5px;
-        }
-        .nav-links {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .nav-links a, .nav-links button {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            background: none;
-            border: none;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .nav-links a:hover { color: var(--gold); }
-        .btn-admin {
-            background: linear-gradient(45deg, var(--dark-gold), var(--gold)) !important;
-            color: var(--deep-maroon) !important;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-weight: bold;
-        }
-        .hero {
-            background: radial-gradient(circle, #9E0000 0%, #4A0000 100%);
-            color: #fff;
-            text-align: center;
-            padding: 50px 20px;
-            border-bottom: 5px solid var(--gold);
-        }
-        .hero img.main-logo {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 4px solid var(--gold);
-            box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
-            margin-bottom: 15px;
-            background: #fff;
-        }
-        .hero .mantra {
-            color: var(--gold);
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-        .hero h2 {
-            font-family: 'Rozha One', serif;
-            font-size: 2.5rem;
-            color: var(--gold);
-            text-shadow: 2px 2px 6px #000;
-        }
-        .hero p {
-            font-size: 1.15rem;
-            margin-top: 8px;
-            color: #FFE8A3;
-        }
-        .container { max-width: 1100px; margin: auto; padding: 40px 20px; }
-        .section-title {
-            text-align: center;
-            font-family: 'Rozha One', serif;
-            font-size: 2rem;
-            color: var(--maroon);
-            margin-bottom: 25px;
-            position: relative;
-        }
-        .section-title::after {
-            content: "❖ ━━━━ ❖";
-            display: block;
-            font-size: 1.1rem;
-            color: var(--dark-gold);
-            margin-top: 5px;
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        .stat-card {
-            background: linear-gradient(135deg, #FFF8DC, #FFECB3);
-            border: 2px solid var(--dark-gold);
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-        }
-        .stat-card h3 { color: var(--maroon); font-size: 1.1rem; }
-        .stat-card .amount { font-size: 1.8rem; font-weight: bold; color: #1B5E20; margin-top: 5px; }
-        .stat-card.expense .amount { color: #B71C1C; }
-        .schedule-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 15px;
-        }
-        .schedule-item {
-            background: #fff;
-            border-left: 5px solid var(--maroon);
-            border-top: 1px solid var(--dark-gold);
-            border-right: 1px solid var(--dark-gold);
-            border-bottom: 1px solid var(--dark-gold);
-            padding: 15px;
-            border-radius: 8px;
-        }
-        .schedule-item h4 { color: var(--maroon); font-size: 1.2rem; }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 15px;
-        }
-        .gallery-grid img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 10px;
-            border: 3px solid var(--dark-gold);
-            transition: transform 0.3s;
-        }
-        .gallery-grid img:hover { transform: scale(1.03); }
-        .members-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-        .member-card {
-            background: #fff;
-            border: 2px solid var(--dark-gold);
-            border-radius: 12px;
-            padding: 15px;
-            text-align: center;
-        }
-        .member-card img {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--maroon);
-            margin-bottom: 10px;
-        }
-        .member-card h4 { color: var(--maroon); }
-        .member-card span {
-            display: inline-block;
-            background: var(--gold);
-            color: var(--deep-maroon);
-            padding: 2px 10px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            margin-top: 4px;
-        }
-        #admin-panel {
-            display: none;
-            background: #FFF9E6;
-            border-top: 4px solid var(--maroon);
-            padding: 30px 20px;
-        }
-        .admin-tabs {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-bottom: 25px;
-        }
-        .tab-btn {
-            padding: 10px 18px;
-            background: var(--maroon);
-            color: #fff;
-            border: 2px solid var(--gold);
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-family: inherit;
-        }
-        .tab-btn.active {
-            background: var(--gold);
-            color: var(--deep-maroon);
-        }
-        .admin-box {
-            background: #fff;
-            padding: 20px;
-            border-radius: 12px;
-            border: 2px solid var(--dark-gold);
-            max-width: 900px;
-            margin: auto;
-        }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: var(--maroon); }
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 1rem;
-        }
-        .btn-primary {
-            background: var(--maroon);
-            color: var(--gold);
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        .btn-download {
-            background: #1B5E20;
-            color: #fff;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        .preview-wrapper {
-            overflow-x: auto;
-            margin-top: 20px;
-            text-align: center;
-        }
-        #nimantran-card {
-            position: relative;
-            width: 400px;
-            height: 580px;
-            margin: auto;
-            background: url('nimantran-bg.png') no-repeat center/cover;
-            border: 2px solid var(--dark-gold);
-        }
-        #nim-date-text {
-            position: absolute;
-            top: 72.5%;
-            left: 36%;
-            font-size: 15px;
-            font-weight: bold;
-            color: #7A0000;
-        }
-        #nim-name-text {
-            position: absolute;
-            top: 78.5%;
-            left: 33%;
-            font-size: 16px;
-            font-weight: bold;
-            color: #000080;
-        }
-        #id-card-preview {
-            position: relative;
-            width: 500px;
-            height: 340px;
-            margin: auto;
-            background: url('id-bg.png') no-repeat center/cover;
-            border: 2px solid var(--dark-gold);
-        }
-        .id-field {
-            position: absolute;
-            left: 14%;
-            width: 45%;
-            background: #fff;
-            padding: 2px 6px;
-            font-family: 'Poppins', sans-serif;
-                     font-weight: 700;
-            font-size: 13px;
-            color: #6B0000;
-            text-align: left;
-        }
-        #id-name-val { top: 44.5%; }
-        #id-so-val { top: 55.5%; }
-        #id-phone-val { top: 66.5%; }
-        #id-post-val { top: 77.5%; }
-        #id-photo-val {
-            position: absolute;
-            top: 47%;
-            right: 9.2%;
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
-            object-fit: cover;
-            background: #fff;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-        th, td {
-            border: 1px solid var(--dark-gold);
-            padding: 8px;
-            text-align: left;
-        }
-        th { background: var(--maroon); color: var(--gold); }
-        #login-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.7);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-content {
-            background: #fff;
-            padding: 25px;
-            border-radius: 12px;
-            border: 3px solid var(--gold);
-            width: 90%;
-            max-width: 380px;
-            text-align: center;
-        }
-        footer {
-            background: var(--deep-maroon);
-            color: var(--gold);
-            text-align: center;
-            padding: 20px;
-            border-top: 3px solid var(--gold);
-        }
-    </style>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <script src="https://cloudflare.com"></script>
 </head>
 <body>
 
     <nav>
         <div class="nav-brand">
-            <img src="logo.png" alt="Logo">
+            <img src="logo.png" id="site-logo" alt="Logo">
             <div>
-                <h1>आदर्श कला परिषद</h1>
-                <small>सरस्वती पूजा समिति, रेहुआ (लखीसराय)</small>
+                <h1 id="site-title">आदर्श कला परिषद</h1>
+                <small id="site-subtitle">सरस्वती पूजा समिति, रेहुआ (लखीसराय)</small>
             </div>
         </div>
         <div class="nav-links">
-            <a href="#home">होम</a>
-            <a href="#schedule">कार्यक्रम</a>
-            <a href="#gallery">गैलरी</a>
-            <a href="#members">सदस्य</a>
-            <a href="#hisab-summary">चंदा विवरण</a>
-            <button class="btn-admin" onclick="openLoginModal()">🔐 एडमिन पैनल</button>
+            <a href="#home" data-hi="होम" data-en="Home">होम</a>
+            <a href="#about" data-hi="परिचय" data-en="About">परिचय</a>
+            <a href="#schedule" data-hi="कार्यक्रम" data-en="Schedule">कार्यक्रम</a>
+            <a href="#gallery" data-hi="गैलरी" data-en="Gallery">गैलरी</a>
+            <a href="#donation" data-hi="सहयोग/चंदा" data-en="Donate">सहयोग/चंदा</a>
+            <a href="#members" data-hi="सदस्य" data-en="Team">सदस्य</a>
+            <a href="#contact" data-hi="संपर्क" data-en="Contact">संपर्क</a>
+            <button class="btn-gold" onclick="toggleLanguage()" id="lang-btn">EN / हिं</button>
+            <button class="btn-gold" onclick="openLoginModal()">🔐 एडमिन</button>
         </div>
     </nav>
 
+    <div class="notice-bar">
+        <span class="notice-tag">📢 सूचना</span>
+        <marquee id="live-notice-text">जय माँ शारदे! आदर्श कला परिषद सरस्वती पूजा समिति, मध्य विद्यालय रेहुआ (लखीसराय) में आप सभी श्रद्धालुओं का हार्दिक स्वागत है।</marquee>
+    </div>
+
     <header class="hero" id="home">
-        <div class="mantra">✦ जय माँ शारदे ✦</div>
-        <img src="logo.png" alt="Adarsh Kala Parishad Logo" class="main-logo">
-        <h2>आदर्श कला परिषद सरस्वती पूजा समिति</h2>
-        <p>📍 स्थान: मध्य विद्यालय रेहुआ, लखीसराय (बिहार) - 811311</p>
-        <p style="margin-top:12px; font-style:italic;">"या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता..."</p>
+        <div style="color:var(--gold); font-weight:bold; font-size:1.2rem;">✦ जय माँ शारदे ✦</div>
+        <img src="logo.png" id="hero-logo" alt="Logo" class="main-logo">
+        <h2 id="hero-heading">आदर्श कला परिषद सरस्वती पूजा समिति</h2>
+        <p style="color:#FFE8A3; font-size:1.1rem;">📍 स्थान: मध्य विद्यालय रेहुआ, लखीसराय (बिहार) - 811311</p>
+
+        <div class="countdown-box" id="countdown">
+            <div class="cd-item"><span id="cd-days">00</span>दिन</div>
+            <div class="cd-item"><span id="cd-hours">00</span>घंटे</div>
+            <div class="cd-item"><span id="cd-mins">00</span>मिनट</div>
+            <div class="cd-item"><span id="cd-secs">00</span>सेकंड</div>
+        </div>
+
+        <div class="search-panel">
+            <input type="text" id="site-search" placeholder="🔍 वेबसाइट में खोजें (जैसे: चंदा, कार्यक्रम, सदस्य, आरती)..." onkeyup="searchWebsite()">
+        </div>
     </header>
 
-    <section class="container" id="hisab-summary">
-        <h2 class="section-title">समिति का पारदर्शी चंदा एवं खर्च विवरण</h2>
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>कुल जमा चंदा (Collection)</h3>
-                <div class="amount" id="pub-total-chanda">₹ 0</div>
+    <section class="container searchable" id="about">
+        <h2 class="section-title">माँ सरस्वती एवं समिति का परिचय</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>🪔 माँ सरस्वती का परिचय</h3>
+                <p>माँ सरस्वती ज्ञान, विद्या, कला, संगीत और विवेक की अधिष्ठात्री देवी हैं। हंसवाहिनी वीणावादिनी माँ शारदे की आराधना से अज्ञान का अंधकार मिटता है और सद्बुद्धि का प्रकाश फैलता है।</p>
             </div>
-            <div class="stat-card expense">
-                <h3>कुल खर्च (Expense)</h3>
-                <div class="amount" id="pub-total-kharch">₹ 0</div>
+            <div class="card">
+                <h3>🏛️ समिति का परिचय</h3>
+                <p><strong>आदर्श कला परिषद सरस्वती पूजा समिति</strong> (मध्य विद्यालय रेहुआ, लखीसराय) गांव के युवाओं और ग्रामवासियों द्वारा संचालित एक सांस्कृतिक एवं धार्मिक समिति है।</p>
             </div>
-            <div class="stat-card">
-                <h3>शेष राशि (Net Balance)</h3>
-                <div class="amount" id="pub-net-balance">₹ 0</div>
-            </div>
-        </div>
-    </section>
-
-    <section class="container" id="schedule">
-        <h2 class="section-title">पूजा कार्यक्रम एवं समय-सारणी</h2>
-        <div class="schedule-grid">
-            <div class="schedule-item">
-                <h4>🪔 कलश स्थापना एवं पूजा आरंभ</h4>
-                <p>प्रातः 08:00 बजे से</p>
-            </div>
-            <div class="schedule-item">
-                <h4>🌺 पुष्पांजलि एवं महाआरती</h4>
-                <p>प्रातः 10:30 बजे से</p>
-            </div>
-            <div class="schedule-item">
-                <h4>🍬 प्रसाद वितरण</h4>
-                <p>दोपहर 12:00 बजे से</p>
-            </div>
-            <div class="schedule-item">
-                <h4>🎶 सांस्कृतिक कार्यक्रम एवं विसर्जन</h4>
-                <p>समिति के निर्णयानुसार</p>
+            <div class="card">
+                <h3>📜 समिति का इतिहास</h3>
+                <p>वर्षों से यह समिति रेहुआ में भव्य पूजा पंडाल, अनुशासित आयोजन, सांस्कृतिक कार्यक्रम एवं सामाजिक एकता के माध्यम से अपनी विशिष्ट पहचान बनाए हुए है।</p>
             </div>
         </div>
     </section>
 
-    <section class="container" id="gallery">
-        <h2 class="section-title">पूजा पंडाल एवं झलकियाँ (गैलरी)</h2>
-        <div class="gallery-grid" id="gallery-container">
-            <img src="gallery1.jpg" alt="Saraswati Puja">
-            <img src="gallery2.jpg" alt="Saraswati Puja">
-            <img src="gallery3.jpg" alt="Saraswati Puja">
-            <img src="gallery4.jpg" alt="Saraswati Puja">
-            <img src="gallery5.jpg" alt="Saraswati Puja">
-            <img src="gallery6.jpg" alt="Saraswati Puja">
-            <img src="gallery7.jpg" alt="Saraswati Puja">
+    <section class="container searchable" id="donation">
+        <h2 class="section-title">ऑनलाइन सहयोग एवं पारदर्शी हिसाब</h2>
+        <div class="grid-2">
+            <div class="card" style="text-align:center;">
+                <h3>📲 डिजिटल चंदा / सहयोग करें</h3>
+                <p>नीचे दिए गए बटन पर टैप करके सीधे अपने मोबाइल के <b>Google Pay, PhonePe, या Paytm</b> से समिति को सहयोग राशि भेजें:</p>
+                <div class="form-group" style="max-width:260px; margin:15px auto;">
+                    <label>सहयोग राशि लिखें (₹ में - वैकल्पिक)</label>
+                    <input type="number" id="upi-amount-input" placeholder="जैसे: 101, 501, 1100">
+                </div>
+                <button class="btn-upi" onclick="payViaUPI()">📲 UPI से पेमेंट करें (GPay / PhonePe)</button>
+                <p style="margin-top:12px; font-size:0.9rem;">UPI ID: <b id="upi-id-text">after22september2025@oksbi</b>
+                    <button onclick="copyUPI()" style="margin-left:6px; padding:2px 8px; cursor:pointer;">📋 Copy</button>
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>📊 लाइव चंदा एवं खर्च विवरण (<span id="public-year-label">2026</span>)</h3>
+                <div class="grid-3" style="margin-top:15px; text-align:center;">
+                    <div style="background:#E8F5E9; padding:12px; border-radius:8px; border:1px solid #2E7D32;">
+                        <small>कुल चंदा</small><h3 style="color:#1B5E20;" id="pub-total-chanda">₹ 0</h3>
+                    </div>
+                    <div style="background:#FFEBEE; padding:12px; border-radius:8px; border:1px solid #C62828;">
+                        <small>कुल खर्च</small><h3 style="color:#B71C1C;" id="pub-total-kharch">₹ 0</h3>
+                    </div>
+                    <div style="background:#FFF8E1; padding:12px; border-radius:8px; border:1px solid #F57F17;">
+                        <small>शेष राशि</small><h3 style="color:#E65100;" id="pub-net-balance">₹ 0</h3>
+                    </div>
+                </div>
+                <h4 style="margin-top:15px;">🙏 प्रमुख दानदाता सूची (Donor List)</h4>
+                <table>
+                    <thead><tr><th>नाम / विवरण</th><th>राशि</th><th>दिनांक</th></tr></thead>
+                    <tbody id="public-donor-list"></tbody>
+                </table>
+            </div>
         </div>
     </section>
 
-    <section class="container" id="members">
-        <h2 class="section-title">समिति के पदाधिकारी एवं सदस्य</h2>
-        <div class="members-grid" id="public-members-list">
-            <div class="member-card">
-                <img src="logo.png" alt="Member">
+    <section class="container searchable" id="schedule">
+        <h2 class="section-title">पूजा कार्यक्रम एवं पर्व कैलेंडर</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>🗓️ पूजा कार्यक्रम (Event Schedule)</h3>
+                <div id="public-events-list">
+                    <p>🪔 <b>कलश स्थापना एवं पूजा:</b> प्रातः 08:00 बजे</p>
+                    <p>🌺 <b>पुष्पांजलि एवं महाआरती:</b> प्रातः 10:30 बजे</p>
+                    <p>🍬 <b>महाप्रसाद वितरण:</b> दोपहर 12:30 बजे</p>
+                    <p>🎶 <b>सांस्कृतिक संध्या एवं विसर्जन:</b> समिति के निर्णयानुसार</p>
+                </div>
+            </div>
+            <div class="card">
+                <h3>📅 पर्व कैलेंडर एवं महत्वपूर्ण लिंक</h3>
+                <p>✨ <b>वसंत पंचमी (सरस्वती पूजा):</b> माघ शुक्ल पंचमी</p>
+                <p>✨ <b>मूर्ति विसर्जन शोभायात्रा:</b> पूजा के अगले दिन</p>
+                <hr style="margin:10px 0; border-color:var(--dark-gold);">
+                <p>🔗 <a href="#forms-section">ऑनलाइन सदस्यता आवेदन</a> | <a href="#donation">चंदा रसीद/विवरण</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container searchable" id="gallery">
+        <h2 class="section-title">फोटो एवं वीडियो गैलरी</h2>
+        <div class="grid-2" style="margin-bottom:20px;">
+            <div>
+                <h3 style="color:var(--maroon); margin-bottom:10px;">📸 विशेष झलकियाँ (Vertical Carousel)</h3>
+                <div class="vertical-carousel" id="vertical-gallery">
+                    <img src="gallery1.jpg" alt="Puja">
+                    <img src="gallery2.jpg" alt="Puja">
+                    <img src="gallery3.jpg" alt="Puja">
+                </div>
+            </div>
+            <div>
+                <h3 style="color:var(--maroon); margin-bottom:10px;">🎥 पूजा वीडियो एवं लाइव दर्शन</h3>
+                <div id="video-gallery-box" class="card">
+                    <p>यहाँ समिति के पूजा और सांस्कृतिक कार्यक्रमों के वीडियो दिखेंगे।</p>
+                    <div id="public-video-list" style="margin-top:10px;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="grid-4" id="public-photo-gallery">
+            <img src="gallery1.jpg" class="gallery-img" alt="Gallery">
+            <img src="gallery2.jpg" class="gallery-img" alt="Gallery">
+            <img src="gallery3.jpg" class="gallery-img" alt="Gallery">
+            <img src="gallery4.jpg" class="gallery-img" alt="Gallery">
+            <img src="gallery5.jpg" class="gallery-img" alt="Gallery">
+            <img src="gallery6.jpg" class="gallery-img" alt="Gallery">
+            <img src="gallery7.jpg" class="gallery-img" alt="Gallery">
+        </div>
+    </section>
+
+    <section class="container searchable" id="members">
+        <h2 class="section-title">समिति के पदाधिकारी एवं हमारी टीम</h2>
+        <div class="grid-4" id="public-members-list">
+            <div class="card member-card">
+                <img src="logo.png" alt="Treasurer">
                 <h4>Dilkhush Kumar</h4>
                 <p>S/O: Shankar Singh</p>
-                <span>Treasurer</span>
+                <span class="badge">Treasurer</span>
+            </div>
+        </div>
+    </section>
+        <section class="container searchable" id="forms-section">
+        <h2 class="section-title">सदस्यता, स्वयंसेवक एवं अतिथि पुस्तिका</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>📝 सदस्य / स्वयंसेवक पंजीकरण</h3>
+                <div class="form-group"><label>पूरा नाम</label><input type="text" id="reg-name" placeholder="आपका नाम"></div>
+                <div class="form-group"><label>पिता का नाम</label><input type="text" id="reg-so" placeholder="पिता का नाम"></div>
+                <div class="form-group"><label>मोबाइल नंबर</label><input type="text" id="reg-phone" placeholder="मोबाइल नंबर"></div>
+                <div class="form-group">
+                    <label>प्रकार</label>
+                    <select id="reg-role">
+                        <option value="Member">सदस्य (Member)</option>
+                        <option value="Volunteer">स्वयंसेवक (Volunteer)</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="submitRegistration()">आवेदन भेजें</button>
+            </div>
+
+            <div class="card">
+                <h3>📖 अतिथि पुस्तिका (Guest Book)</h3>
+                <div class="form-group"><label>आपका नाम</label><input type="text" id="gb-name" placeholder="नाम लिखें"></div>
+                <div class="form-group"><label>शुभकामना संदेश</label><textarea id="gb-msg" rows="2" placeholder="जय माँ शारदे..."></textarea></div>
+                <button class="btn-primary" onclick="submitGuestbook()">संदेश जोड़ें</button>
+                <div id="guestbook-list" style="margin-top:12px; max-height:140px; overflow-y:auto; font-size:0.88rem;"></div>
+            </div>
+
+            <div class="card">
+                <h3>💬 सुझाव एवं शिकायत (Feedback)</h3>
+                <div class="form-group"><label>नाम</label><input type="text" id="fb-name" placeholder="आपका नाम"></div>
+                <div class="form-group"><label>सुझाव या शिकायत</label><textarea id="fb-msg" rows="3" placeholder="अपनी बात लिखें..."></textarea></div>
+                <button class="btn-primary" onclick="submitFeedback()">सबमिट करें</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="container searchable" id="contact">
+        <h2 class="section-title">संपर्क करें एवं पूजा स्थल (Google Map)</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>📍 संपर्क सूत्र एवं सामान्य प्रश्न (FAQ)</h3>
+                <p><b>समिति:</b> आदर्श कला परिषद सरस्वती पूजा समिति</p>
+                <p><b>पता:</b> मध्य विद्यालय रेहुआ, लखीसराय (बिहार) - 811311</p>
+                <p><b>संपर्क नंबर:</b> 9709627830 (कोषाध्यक्ष)</p>
+                <hr style="margin:12px 0; border-color:var(--dark-gold);">
+                <p><b>प्र. क्या ऑनलाइन चंदा सुरक्षित है?</b><br>उ. जी हाँ, आप सीधे समिति के UPI पर भेज सकते हैं और वेबसाइट पर पारदर्शी हिसाब देख सकते हैं।</p>
+            </div>
+            <div class="card" style="padding:0; overflow:hidden;">
+                <iframe src="https://google.com" width="100%" height="260" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
             </div>
         </div>
     </section>
 
     <section id="admin-panel">
-        <h2 class="section-title">⚙️ एडमिन कंट्रोल पैनल (Adarsh Kala Parishad)</h2>
+        <h2 class="section-title">⚙️ एडमिन डैशबोर्ड (<span id="logged-role-badge">Super Admin</span>)</h2>
+        <div style="text-align:center; margin-bottom:15px;">
+            <label style="font-weight:bold; color:var(--maroon);">📅 वर्ष चुनें (Year-Wise Data): </label>
+            <select id="admin-year-select" onchange="changeActiveYear()" style="padding:6px 12px; border-radius:6px; font-weight:bold;">
+                <option value="2026">2026 (वर्तमान वर्ष)</option>
+                <option value="2025">2025</option>
+                <option value="2027">2027</option>
+            </select>
+        </div>
+
         <div class="admin-tabs">
-            <button class="tab-btn active" onclick="switchTab('tab-nimantran', event)">📜 निमंत्रण पत्र बनाएं</button>
-            <button class="tab-btn" onclick="switchTab('tab-idcard', event)">🪪 सदस्य ID कार्ड बनाएं</button>
-            <button class="tab-btn" onclick="switchTab('tab-chanda', event)">💰 चंदा व खर्च हिसाब</button>
+            <button class="tab-btn active" onclick="switchTab('tab-nimantran', event)">📜 निमंत्रण पत्र</button>
+            <button class="tab-btn" onclick="switchTab('tab-idcard', event)">🪪 ID कार्ड व सदस्य</button>
+            <button class="tab-btn" onclick="switchTab('tab-hisab', event)">💰 चंदा व खर्च</button>
+            <button class="tab-btn" onclick="switchTab('tab-media', event)">🖼️ फोटो/वीडियो/सूचना</button>
+            <button class="tab-btn" onclick="switchTab('tab-approvals', event)">✅ आवेदन व संदेश</button>
+            <button class="tab-btn" onclick="switchTab('tab-security', event)">🔒 सुरक्षा व बैकअप</button>
             <button class="tab-btn" style="background:#333;" onclick="logoutAdmin()">🚪 लॉगआउट</button>
         </div>
 
-        <div id="tab-nimantran" class="admin-box">
-            <h3>डिजिटल निमंत्रण पत्र पर नाम और दिनांक लिखें</h3>
-            <div class="form-group">
-                <label>अतिथि का नाम (नाम :-)</label>
-                <input type="text" id="input-nim-name" placeholder="जैसे: श्री राजेश कुमार जी" oninput="updateNimantran()">
+        <div id="tab-nimantran" class="card" style="max-width:850px; margin:auto;">
+            <h3>डिजिटल निमंत्रण पत्र (बिना Overlapping के)</h3>
+            <div class="grid-2">
+                <div class="form-group"><label>अतिथि का नाम</label><input type="text" id="input-nim-name" placeholder="श्री राजेश कुमार जी" oninput="updateNimantran()"></div>
+                <div class="form-group"><label>दिनांक</label><input type="text" id="input-nim-date" placeholder="02 फरवरी 2026" oninput="updateNimantran()"></div>
             </div>
-            <div class="form-group">
-                <label>दिनांक (दिनांक :-)</label>
-                <input type="text" id="input-nim-date" placeholder="जैसे: 02 फरवरी 2026" oninput="updateNimantran()">
-            </div>
-            <div class="preview-wrapper">
+            <div style="overflow-x:auto; text-align:center; margin-top:15px;">
                 <div id="nimantran-card">
-                    <div id="nim-date-text"></div>
-                    <div id="nim-name-text"></div>
+                    <div style="font-weight:bold; color:#B71C1C; font-size:0.9rem;">॥ श्री गणेशाय नमः ॥ ✦ ॥ जय माँ शारदे ॥</div>
+                    <img src="logo.png" alt="Logo" style="width:70px; height:70px; border-radius:50%; border:2px solid #D4AF37; margin:6px 0; background:#fff;">
+                    <div style="font-family:'Rozha One',serif; font-size:1.45rem; color:#800000;">आदर्श कला परिषद सरस्वती पूजा समिति</div>
+                    <div style="font-size:0.85rem; font-weight:bold;">मध्य विद्यालय रेहुआ, लखीसराय (बिहार) - 811311</div>
+                    <div style="display:inline-block; background:#800000; color:#FFD700; padding:3px 16px; border-radius:20px; margin:8px 0; font-weight:bold;">❖ सादर निमंत्रण पत्र ❖</div>
+                    <p style="font-size:0.9rem; text-align:justify; color:#2C1810;">मान्यवर, हर वर्ष की भाँति इस वर्ष भी माँ सरस्वती की भव्य पूजा का आयोजन किया जा रहा है। अतः आप सपरिवार पधारकर माँ शारदे का आशीर्वाद प्राप्त करें।</p>
+                    <div class="nim-box">
+                        <div class="nim-row"><b>नाम :-</b> <span class="nim-val" id="nim-name-text"></span></div>
+                        <div class="nim-row"><b>दिनांक :-</b> <span class="nim-val" id="nim-date-text"></span></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:bold; color:#800000;">
+                        <span>स्थान: मध्य विद्यालय रेहुआ</span><span>निवेदक: समिति सदस्य</span>
+                    </div>
                 </div>
                 <button class="btn-download" onclick="downloadElement('nimantran-card', 'Nimantran-Patra.png')">⬇️ निमंत्रण पत्र डाउनलोड करें</button>
             </div>
         </div>
 
-        <div id="tab-idcard" class="admin-box" style="display:none;">
-            <h3>नया सदस्य जोड़ें एवं ID कार्ड बनाएं</h3>
-            <div class="form-group">
-                <label>सदस्य का नाम (Name)</label>
-                <input type="text" id="id-in-name" placeholder="Dilkhush Kumar" oninput="updateIdPreview()">
+        <div id="tab-idcard" class="card" style="display:none; max-width:850px; margin:auto;">
+            <h3>सदस्य ID कार्ड जनरेटर एवं टीम प्रबंधन</h3>
+            <div class="grid-2">
+                <div class="form-group"><label>नाम (Name)</label><input type="text" id="id-in-name" placeholder="Dilkhush Kumar" oninput="updateIdPreview()"></div>
+                <div class="form-group"><label>पिता का नाम (S/O)</label><input type="text" id="id-in-so" placeholder="Shankar Singh" oninput="updateIdPreview()"></div>
+                <div class="form-group"><label>मोबाइल नंबर</label><input type="text" id="id-in-phone" placeholder="9709627830" oninput="updateIdPreview()"></div>
+                <div class="form-group"><label>पद (Post)</label><input type="text" id="id-in-post" placeholder="Treasurer" oninput="updateIdPreview()"></div>
             </div>
-            <div class="form-group">
-                <label>पिता का नाम (S/O)</label>
-                <input type="text" id="id-in-so" placeholder="S/O: Shankar Singh" oninput="updateIdPreview()">
-            </div>
-            <div class="form-group">
-                <label>मोबाइल नंबर (Mobile Number)</label>
-                <input type="text" id="id-in-phone" placeholder="9709627830" oninput="updateIdPreview()">
-            </div>
-            <div class="form-group">
-                <label>पद (Post / Designation)</label>
-                <input type="text" id="id-in-post" placeholder="Treasurer / अध्यक्ष / सचिव" oninput="updateIdPreview()">
-            </div>
-            <div class="form-group">
-                <label>सदस्य की फोटो चुनें</label>
-                <input type="file" id="id-in-photo" accept="image/*" onchange="previewIdPhoto(event)">
-            </div>
-            <button class="btn-primary" onclick="saveMemberToFirebase()">💾 सदस्य को वेबसाइट पर सेव करें</button>
+            <div class="form-group"><label>सदस्य की फोटो</label><input type="file" id="id-in-photo" accept="image/*" onchange="previewIdPhoto(event)"></div>
+            <button class="btn-primary" onclick="saveMember()">💾 सदस्य सेव करें</button>
 
-            <div class="preview-wrapper">
+            <div style="overflow-x:auto; text-align:center; margin-top:15px;">
                 <div id="id-card-preview">
-                    <div class="id-field" id="id-name-val">Dilkhush Kumar</div>
-                    <div class="id-field" id="id-so-val">S/O: Shankar Singh</div>
-                    <div class="id-field" id="id-phone-val">9709627830</div>
-                    <div class="id-field" id="id-post-val">Treasurer</div>
-                    <img id="id-photo-val" src="logo.png" alt="Member Photo">
+                    <div class="id-header">
+                        <img src="logo.png" alt="Logo">
+                        <div>
+                            <h4 style="font-family:'Rozha One',serif; font-size:1.1rem;">आदर्श कला परिषद सरस्वती पूजा समिति</h4>
+                            <p style="font-size:0.7rem; color:#FFE8A3;">मध्य विद्यालय रेहुआ, लखीसराय (बिहार) - 811311</p>
+                        </div>
+                    </div>
+                    <div style="background:#D4AF37; color:#3E0000; text-align:center; font-weight:bold; font-size:0.78rem; padding:2px;">MEMBER IDENTITY CARD</div>
+                    <div class="id-body">
+                        <div style="flex:1;">
+                            <div class="id-detail-row"><small>Name</small><span id="id-name-val">Dilkhush Kumar</span></div>
+                            <div class="id-detail-row"><small>S/O</small><span id="id-so-val">Shankar Singh</span></div>
+                            <div class="id-detail-row"><small>Mobile</small><span id="id-phone-val">9709627830</span></div>
+                        </div>
+                        <div class="id-photo-box" style="text-align:center;">
+                            <img id="id-photo-val" src="logo.png" alt="Photo"><br>
+                            <span class="badge" id="id-post-val" style="background:#800000; color:#FFD700; margin-top:4px;">Treasurer</span>
+                        </div>
+                    </div>
                 </div>
                 <button class="btn-download" onclick="downloadElement('id-card-preview', 'Member-ID-Card.png')">⬇️ ID कार्ड डाउनलोड करें</button>
             </div>
         </div>
-
-        <div id="tab-chanda" class="admin-box" style="display:none;">
-            <h3>चंदा एवं खर्च का पूरा हिसाब</h3>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+        <div id="tab-hisab" class="card" style="display:none; max-width:850px; margin:auto;">
+            <h3>चंदा एवं खर्च प्रबंधन (Year: <span id="hisab-year-title">2026</span>)</h3>
+            <div class="grid-3">
                 <div class="form-group">
-                    <label>प्रकार चुनें</label>
+                    <label>प्रकार</label>
                     <select id="tx-type">
-                        <option value="chanda">➕ चंदा जमा (Income)</option>
+                        <option value="chanda">➕ चंदा (Income)</option>
                         <option value="kharch">➖ खर्च (Expense)</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label>राशि (₹ में)</label>
-                    <input type="number" id="tx-amount" placeholder="501">
-                </div>
+                <div class="form-group"><label>राशि (₹)</label><input type="number" id="tx-amount" placeholder="501"></div>
+                <div class="form-group"><label>नाम / विवरण</label><input type="text" id="tx-desc" placeholder="दानदाता का नाम या खर्च विवरण"></div>
+            </div>
+            <button class="btn-primary" onclick="addTransaction()">➕ एंट्री जोड़ें</button>
+            <table>
+                <thead><tr><th>दिनांक</th><th>प्रकार</th><th>विवरण</th><th>राशि</th><th>हटाएं</th></tr></thead>
+                <tbody id="admin-hisab-table"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-media" class="card" style="display:none; max-width:850px; margin:auto;">
+            <h3>गैलरी फोटो अपलोड, वीडियो व सूचना प्रबंधन</h3>
+            <div class="form-group">
+                <label>📸 गैलरी में नई फोटो अपलोड करें (सीधे मोबाइल से)</label>
+                <input type="file" accept="image/*" onchange="uploadGalleryPhoto(event)">
             </div>
             <div class="form-group">
-                <label>नाम / विवरण (किसने दिया या कहाँ खर्च हुआ)</label>
-                <input type="text" id="tx-desc" placeholder="जैसे: रमेश सिंह (रेहुआ) या मूर्ति अग्रिम राशि">
-                         </div>
-            <button class="btn-primary" onclick="addTransaction()">➕ एंट्री सेव करें</button>
+                <label>🎥 YouTube वीडियो / लाइव लिंक जोड़ें</label>
+                <input type="text" id="yt-link-input" placeholder="YouTube लिंक पेस्ट करें">
+                <button class="btn-primary" style="margin-top:6px;" onclick="addVideoLink()">वीडियो जोड़ें</button>
+            </div>
+            <div class="form-group">
+                <label>📢 लाइव सूचना पट्टी (Notice Board) बदलें</label>
+                <input type="text" id="notice-input" placeholder="नई सूचना लिखें...">
+                <button class="btn-primary" style="margin-top:6px;" onclick="updateNotice()">सूचना अपडेट करें</button>
+            </div>
+        </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>दिनांक</th>
-                        <th>प्रकार</th>
-                        <th>विवरण</th>
-                        <th>राशि (₹)</th>
-                        <th>एक्शन</th>
-                    </tr>
-                </thead>
-                <tbody id="hisab-table-body"></tbody>
-            </table>
+        <div id="tab-approvals" class="card" style="display:none; max-width:850px; margin:auto;">
+            <h3>सदस्यता आवेदन, अतिथि संदेश एवं शिकायतें</h3>
+            <h4>📋 सदस्यता / स्वयंसेवक आवेदन</h4>
+            <div id="admin-reg-list" style="margin-bottom:15px;"></div>
+            <h4>💬 सुझाव व शिकायतें (Feedback)</h4>
+            <div id="admin-fb-list"></div>
+        </div>
+
+        <div id="tab-security" class="card" style="display:none; max-width:850px; margin:auto;">
+            <h3>🔒 सुरक्षा, पासवर्ड बदलाव, Analytics व बैकअप</h3>
+            <div class="grid-2">
+                <div>
+                    <h4>🔑 एडमिन पासवर्ड बदलें</h4>
+                    <div class="form-group"><label>नया पासवर्ड (Super Admin)</label><input type="password" id="new-admin-pass" placeholder="नया पासवर्ड लिखें"></div>
+                    <button class="btn-primary" onclick="changeAdminPassword()">पासवर्ड अपडेट करें</button>
+                    <p style="font-size:0.85rem; margin-top:8px; color:#555;">* कोषाध्यक्ष लॉगिन पासवर्ड: <b>chanda123</b> (सिर्फ हिसाब के लिए)</p>
+                </div>
+                <div>
+                    <h4>📈 Website Analytics & Backup</h4>
+                    <p>कुल विज़िटर (Total Visitors): <b id="analytics-visitors">1</b></p>
+                    <button class="btn-primary" style="margin-top:10px;" onclick="backupDatabase()">⬇️ पूरा डेटा बैकअप लें (JSON)</button>
+                    <div class="form-group" style="margin-top:10px;">
+                        <label>⬆️ डेटा रीस्टोर करें (Backup फाइल चुनें)</label>
+                        <input type="file" accept=".json" onchange="restoreDatabase(event)">
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <div id="login-modal">
         <div class="modal-content">
-            <h3 style="color:var(--maroon); margin-bottom:15px;">🔐 एडमिन लॉगिन</h3>
-            <input type="password" id="admin-pass" placeholder="पासवर्ड डालें (Default: 12345)" style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:6px;">
+            <h3 style="color:var(--maroon); margin-bottom:12px;">🔐 सुरक्षित एडमिन लॉगिन</h3>
+            <div class="form-group">
+                <select id="login-role">
+                    <option value="super">Super Admin (अध्यक्ष / मुख्य एडमिन)</option>
+                    <option value="accountant">Koshadhyaksh (सिर्फ चंदा व खर्च)</option>
+                </select>
+            </div>
+            <input type="password" id="admin-pass" placeholder="पासवर्ड डालें (Default: 12345)" style="width:100%; padding:10px; margin-bottom:12px; border:1px solid #ccc; border-radius:6px;">
             <button class="btn-primary" onclick="checkLogin()" style="width:100%;">लॉगिन करें</button>
             <button onclick="closeLoginModal()" style="margin-top:10px; background:none; border:none; color:#666; cursor:pointer;">बंद करें</button>
         </div>
@@ -573,144 +395,11 @@
 
     <footer>
         <p>© 2026 आदर्श कला परिषद सरस्वती पूजा समिति - मध्य विद्यालय रेहुआ, लखीसराय (बिहार) - 811311</p>
+        <p style="font-size:0.8rem; margin-top:4px;">कुल विज़िटर: <span id="footer-visitors">1</span></p>
     </footer>
 
-    <script>
-        function saveMemberToFirebase() {
-            const name = document.getElementById('id-in-name').value;
-            const so = document.getElementById('id-in-so').value;
-            const phone = document.getElementById('id-in-phone').value;
-            const post = document.getElementById('id-in-post').value;
-            const photo = document.getElementById('id-photo-val').src;
-
-            if(!name || !post) return alert("कृपया नाम और पद जरूर भरें!");
-
-            const memberData = { name, so, phone, post, photo };
-            let localMembers = JSON.parse(localStorage.getItem('akp_members') || '[]');
-            localMembers.push(memberData);
-            localStorage.setItem('akp_members', JSON.stringify(localMembers));
-            renderMembers(localMembers);
-            alert("सदस्य वेबसाइट पर सेव हो गया!");
-        }
-
-        function addTransaction() {
-            const type = document.getElementById('tx-type').value;
-            const amount = Number(document.getElementById('tx-amount').value);
-            const desc = document.getElementById('tx-desc').value;
-            const date = new Date().toLocaleDateString('hi-IN');
-
-            if(!amount || !desc) return alert("कृपया राशि और विवरण भरें!");
-
-            const tx = { id: Date.now(), type, amount, desc, date };
-            let txs = JSON.parse(localStorage.getItem('akp_txs') || '[]');
-            txs.push(tx);
-            localStorage.setItem('akp_txs', JSON.stringify(txs));
-            renderTransactions(txs);
-
-            document.getElementById('tx-amount').value = '';
-            document.getElementById('tx-desc').value = '';
-        }
-
-        function renderMembers(list) {
-            const container = document.getElementById('public-members-list');
-            if(!list || list.length === 0) return;
-            container.innerHTML = list.map(m => `
-                <div class="member-card">
-                    <img src="${m.photo || 'logo.png'}" alt="${m.name}">
-                    <h4>${m.name}</h4>
-                    <p style="font-size:0.9rem;">${m.so || ''}</p>
-                    <span>${m.post}</span>
-                </div>
-            `).join('');
-        }
-
-        function renderTransactions(list) {
-            let totalChanda = 0, totalKharch = 0;
-            const tbody = document.getElementById('hisab-table-body');
-            tbody.innerHTML = '';
-
-            list.forEach(item => {
-                if(item.type === 'chanda') totalChanda += Number(item.amount);
-                else totalKharch += Number(item.amount);
-
-                tbody.innerHTML += `
-                    <tr>
-                        <td>${item.date}</td>
-                        <td>${item.type === 'chanda' ? '🟢 चंदा' : '🔴 खर्च'}</td>
-                        <td>${item.desc}</td>
-                        <td><b>₹ ${item.amount}</b></td>
-                        <td><button onclick="deleteTx('${item.id}')" style="color:red;border:none;background:none;cursor:pointer;">❌</button></td>
-                    </tr>
-                `;
-            });
-
-            document.getElementById('pub-total-chanda').innerText = '₹ ' + totalChanda;
-            document.getElementById('pub-total-kharch').innerText = '₹ ' + totalKharch;
-            document.getElementById('pub-net-balance').innerText = '₹ ' + (totalChanda - totalKharch);
-        }
-
-        function deleteTx(id) {
-            if(!confirm("क्या आप इस एंट्री को हटाना चाहते हैं?")) return;
-            let txs = JSON.parse(localStorage.getItem('akp_txs') || '[]').filter(t => t.id != id);
-            localStorage.setItem('akp_txs', JSON.stringify(txs));
-            renderTransactions(txs);
-        }
-
-        function openLoginModal() { document.getElementById('login-modal').style.display = 'flex'; }
-        function closeLoginModal() { document.getElementById('login-modal').style.display = 'none'; }
-        function checkLogin() {
-            const pass = document.getElementById('admin-pass').value;
-            if(pass === '12345') {
-                closeLoginModal();
-                document.getElementById('admin-panel').style.display = 'block';
-                document.getElementById('admin-panel').scrollIntoView({ behavior: 'smooth' });
-            } else {
-                alert("गलत पासवर्ड!");
-            }
-        }
-        function logoutAdmin() { document.getElementById('admin-panel').style.display = 'none'; }
-
-        function switchTab(tabId, event) {
-            ['tab-nimantran', 'tab-idcard', 'tab-chanda'].forEach(id => {
-                document.getElementById(id).style.display = (id === tabId) ? 'block' : 'none';
-            });
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-        }
-
-        function updateNimantran() {
-            document.getElementById('nim-name-text').innerText = document.getElementById('input-nim-name').value;
-            document.getElementById('nim-date-text').innerText = document.getElementById('input-nim-date').value;
-        }
-
-        function updateIdPreview() {
-            document.getElementById('id-name-val').innerText = document.getElementById('id-in-name').value || 'Dilkhush Kumar';
-            document.getElementById('id-so-val').innerText = document.getElementById('id-in-so').value || 'S/O: Shankar Singh';
-            document.getElementById('id-phone-val').innerText = document.getElementById('id-in-phone').value || '9709627830';
-            document.getElementById('id-post-val').innerText = document.getElementById('id-in-post').value || 'Treasurer';
-        }
-
-        function previewIdPhoto(event) {
-            const reader = new FileReader();
-            reader.onload = function() {
-                document.getElementById('id-photo-val').src = reader.result;
-            };
-            reader.readAsDataURL(event.target.files[0]);
-        }
-
-        function downloadElement(elementId, filename) {
-            const el = document.getElementById(elementId);
-            html2canvas(el, { useCORS: true, scale: 2 }).then(canvas => {
-                const link = document.createElement('a');
-                link.download = filename;
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-            });
-        }
-
-        renderMembers(JSON.parse(localStorage.getItem('akp_members') || '[]'));
-        renderTransactions(JSON.parse(localStorage.getItem('akp_txs') || '[]'));
-    </script>
+    <script src="app.js"></script>
 </body>
 </html>
 
+        
